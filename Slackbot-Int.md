@@ -1,8 +1,9 @@
 Slack paybot integration w/ digipay v2
 
 Slack commands by @user1
-* /paybot register <BITCOIN ADDRESS>
-   request checks if @user1 is in API DB If so updates bitcoin_address field. Overwrites existing address if called again.
+* /paybot register <BITCOIN ADDRESS> return QR code to pay fee to SITE ADDRESS
+   address written to DB after payment. Upsert address.
+* /paybot unregister <BITCOIN ADDRESS> removes address from DB. 
 * /paybot send XBT 0.04 to @user2  
    @user1 pays @user2 this amount
    if @userid in DB then return QR code with @user2 BTC address and amount.
@@ -11,6 +12,8 @@ Slack commands by @user1
 * /paybot help lists commands
 
 After 1/2 confirmations, both @user1 and @user2 are notified privately that payment has been made, incl. amount and timestamp.
+
+
 
 
 
